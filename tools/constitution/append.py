@@ -1,4 +1,5 @@
-"""Writes Σύνταγμα/notes.json: status notes and the official consolidation notes of the Constitution of the
+"""Writes Σύνταγμα/notes.json (default) or, with --part treaty, Annex D of the Treaty of Establishment (see
+TREATY_DOC below): status notes and the official consolidation notes of the Constitution of the
 Republic of Cyprus, and commits it (Kind: documentation).
 
 Run from the repository root with standard-library Python 3.9 or later:
@@ -121,12 +122,134 @@ def build(src):
     return json.dumps({'status': status, 'notes': notes}, ensure_ascii=False, indent=1) + '\n'
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# --part treaty: Annex D (citizenship) of the Treaty concerning the Establishment of the Republic of Cyprus (1960)
+# ---------------------------------------------------------------------------------------------------------------
+TREATY_DOC = """Treaty concerning the Establishment of the Republic of Cyprus (Nicosia, 16 August 1960), Annex D, which
+Article 198(1)(a) of the Constitution names for who is a citizen of the Republic. Source: United Nations Treaty
+Series, vol. 382, No. 5476, pp. 116-128 (English text on the even pages; TREATY_URL). The volume is a scan with a
+text layer; that layer (read with `pdftotext -layout -enc UTF-8`) is used with the corrections in TREATY_FIXES, each
+checked against the page images and a second, independent OCR of them: list letters and the figure 1 that the layer
+misreads, and dashes the layer prints as hyphens. Running heads, page numbers and the volume's footnote line are
+dropped. A word broken at a line end is closed up unless the same word is printed with its hyphen elsewhere in the
+Annex (sub-paragraph). The table in Section 4 paragraph 7 is set as a Markdown table. The printed spelling is kept
+("calender", "everry"). Files: international/treaty-of-establishment-1960/annex-d-section-N.md (Sections 1 to 8)
+and README.md."""
+TREATY_URL = 'https://treaties.un.org/doc/Publication/UNTS/Volume%20382/v382.pdf'
+TREATY_SHA256 = '6149a24b9cda968a0ce4dc9ae81ac6b11c3af017dec51c36132776882628b609'
+TREATY_OUT = Path('international/treaty-of-establishment-1960')
+TREATY_PAGES = (136, 138, 140, 142, 144, 146, 148)
+TREATY_FIXES = [
+    ('(I) a person born in a protectorate', '(f) a person born in a protectorate'),
+    ("(') a person who was immediately", '(j) a person who was immediately'),
+    ('referred to in paragraph I of this Section are', 'referred to in paragraph 1 of this Section are'),
+    ('paragraph I of this Section were satisfied', 'paragraph 1 of this Section were satisfied'),
+    ('ratio of I to 4', 'ratio of 1 to 4'),
+    ('sub-paragraph (c) of paragraph I of this Section may', 'sub-paragraph (c) of paragraph 1 of this Section may'),
+    ('7.-(a)', '7.\u2014(a)'),
+]
+TREATY_TABLE = """TABLE
+| Application | Column A: Persons who are to become members of the Greek Community including those persons who are to be associated with it | Column B: Persons who are to become members of the Turkish Community |
+| --- | ---: | ---: |
+| I On the basis of such residence as is referred to in sub-paragraph (a) of paragraph 1 | 1,200 | 300 |
+| II On the basis of such residence as is referred to in sub-paragraph (b) of paragraph 1 | 160 | 40 |
+| III On the basis of such Cypriot origin as is referred to in paragraph 2 | 560 | 140 |"""
+TREATY_README = """# Treaty concerning the Establishment of the Republic of Cyprus (1960): Annex D
+
+Reference text named by the Constitution. Article 198(1)(a) of the Constitution provides that, until a law of
+citizenship is made, a person who would be a citizen of the Republic under Annex D of the Treaty of Establishment
+is to be treated as one.
+
+- Treaty concerning the Establishment of the Republic of Cyprus between the United Kingdom, Greece, Turkey and the
+  Republic of Cyprus, signed at Nicosia on 16 August 1960 and in force on that day.
+- Held here: Annex D (citizenship), Sections 1 to 8, in English. The other parts of the Treaty are not reproduced.
+- Source: United Nations Treaty Series, vol. 382, No. 5476, pp. 116 to 128, <{url}> (sha256 `{sha}`), retrieved
+  2026-12-10. The volume's text layer is corrected against the page images where it misreads the print; the
+  printed spelling is kept.
+
+Rebuilt by `tools/constitution/append.py --part treaty`.
+"""
+
+
+def treaty_lines(src):
+    pdf = Path(src) / 'unts-v382.pdf'
+    if not pdf.exists():
+        import urllib.request
+        req = urllib.request.Request(TREATY_URL, headers={'User-Agent': 'Mozilla/5.0'})
+        pdf.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    if hashlib.sha256(pdf.read_bytes()).hexdigest() != TREATY_SHA256:
+        sys.exit('unexpected source file: ' + pdf.name)
+    out = subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(pdf), '-'], capture_output=True, check=True)
+    pages = out.stdout.decode('utf-8').replace('\r\n', '\n').split('\f')
+    lines = []
+    for n in TREATY_PAGES:
+        page = pages[n - 1]
+        if n == TREATY_PAGES[0]:
+            page = page[page.index('ANNEX D') + len('ANNEX D'):]
+        for l in page.split('\n'):
+            t = re.sub(r'\s+', ' ', l).strip()
+            if not t or re.match(r'^\d+ United Nations - Treaty Series', t) or t in ('No. 5476', 'N* 5476') \
+                    or t.startswith('1 See p.'):
+                continue
+            lines.append(t)
+    text = '\n'.join(lines)
+    for old, new in TREATY_FIXES:
+        if text.count(old) != 1:
+            sys.exit('fix not found exactly once: ' + old)
+        text = text.replace(old, new)
+    start, end = text.index('\nTABLE\n'), text.index('\n(b) The numbers in the Table')
+    text = text[:start] + '\n@TABLE@' + text[end:]
+    return text.split('\n')
+
+
+def treaty_build(src):
+    lines = treaty_lines(src)
+    flat = ' '.join(lines)
+    sections, cur, paras = {}, None, []
+    for t in lines:
+        m = re.fullmatch(r'Section (\d)', t)
+        if m:
+            cur = int(m.group(1))
+            sections[cur] = []
+            continue
+        if cur is None:
+            sys.exit('text before Section 1: ' + t)
+        para = sections[cur]
+        if t == '@TABLE@':
+            para.extend(TREATY_TABLE.split('\n'))
+            para.append('')
+            continue
+        if not para or para[-1] == '' or re.match(r'^(\d+\.(\u2014\([a-z]\))? |\([a-z]\) |For the purposes)', t) \
+                or para[-1].startswith('|'):
+            para.append(t)
+            continue
+        prev = para[-1]
+        if prev.endswith('-') and not prev.endswith('--'):
+            head = re.search(r'(\S+)-$', prev).group(1)
+            tail = re.match(r'(\S+)', t).group(1).rstrip('.,;:)')
+            keep = re.search(re.escape(head + '-' + tail) + r'(?!\S*-$)', flat.replace(prev, ''))
+            para[-1] = prev + t if keep else prev[:-1] + t
+        else:
+            para[-1] = prev + ' ' + t
+    files = {}
+    for n, para in sections.items():
+        body = [re.sub(r' ([;:])', r'\1', re.sub(r'(\S)--?$', '\\1\u2014', p)) if not p.startswith('|') else p
+                for p in para if p != '']
+        body = [re.sub(r'(is|if|are)-(?= |$)', '\\1\u2014', p) for p in body]
+        files['annex-d-section-%d.md' % n] = '# Annex D, Section %d\n' % n + '\n'.join(body) + '\n'
+    files['README.md'] = TREATY_README.format(url=TREATY_URL, sha=TREATY_SHA256)
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True)
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--commit', action='store_true')
+    ap.add_argument('--part', choices=['notes', 'treaty'], default='notes')
     args = ap.parse_args()
+    if args.part == 'treaty':
+        return treaty_main(args)
     text = build(args.src)
     if args.check:
         held = subprocess.run(['git', 'show', 'HEAD:' + OUT.as_posix()], capture_output=True).stdout.decode('utf-8')
@@ -150,6 +273,33 @@ def main():
                'amended by Law 67(I)/2025 (in force 2027-07-01), and the courts provisions suspended under '
                'Law 33/1964.\n\nIn-force: %s\nSource: %s\nKind: documentation\n') % (
             time.strftime('%Y-%m-%d', time.gmtime()), PAGE_URL)
+        subprocess.run(['git', '-c', 'user.name=Lexifina', '-c', 'user.email=cyprus-law@lexifina.com',
+                        'commit', '-q', '-m', msg], check=True, env=env)
+
+
+def treaty_main(args):
+    files = treaty_build(args.src)
+    if args.check:
+        ok = sum(subprocess.run(['git', 'show', 'HEAD:%s/%s' % (TREATY_OUT.as_posix(), name)],
+                                capture_output=True).stdout.decode('utf-8') == text for name, text in files.items())
+        print('%d/%d files match HEAD' % (ok, len(files)))
+        return
+    TREATY_OUT.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (TREATY_OUT / name).write_bytes(text.encode('utf-8'))
+    print(len(files), 'files written')
+    if args.commit:
+        head = int(subprocess.run(['git', 'log', '-1', '--format=%ct'], capture_output=True, text=True).stdout)
+        env = dict(os.environ, GIT_AUTHOR_NAME='Treaty of Establishment 1960',
+                   GIT_AUTHOR_EMAIL='treaty-of-establishment-1960@treaties.un.invalid',
+                   GIT_AUTHOR_DATE='1970-01-01T12:00:00+02:00',
+                   GIT_COMMITTER_DATE='@%d +0000' % max(int(time.time()), head + 1))
+        subprocess.run(['git', 'add', '--sparse', '--', TREATY_OUT.as_posix(), 'tools/constitution/append.py'],
+                       check=True)
+        msg = ('Treaty of Establishment 1960, Annex D (citizenship): reference text named by the Constitution '
+               '(Article 198)\n\nEnglish text from the United Nations Treaty Series, vol. 382, No. 5476. Signed '
+               'and in force 1960-08-16; dated 1970-01-01, the earliest date the history can carry.\n\n'
+               'In-force: 1960-08-16\nSource: %s\nKind: reference\n') % TREATY_URL
         subprocess.run(['git', '-c', 'user.name=Lexifina', '-c', 'user.email=cyprus-law@lexifina.com',
                         'commit', '-q', '-m', msg], check=True, env=env)
 

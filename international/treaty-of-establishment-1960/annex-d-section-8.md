@@ -1,0 +1,2 @@
+# Annex D, Section 8
+The Republic of Cyprus shall provide that any citizen of the Republic of Cyprus who has attained the age of 21 years (or is a woman who has been married) and is not of unsound mind and also possesses the nationality or citizenship of another country is entitled to renounce citizenship of the Republic of Cyprus by declaration made to the appropriate authority; but, during any period when the Republic of Cyprus is at war, this right may be made subject to the consent of the appropriate authority.
