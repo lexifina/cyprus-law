@@ -1,0 +1,19 @@
+# Η περί του Σχεδίου Ειδικού Επιδόματος Στήριξης Ανέργων Απόφαση (Αρ. 14) του 2020
+
+Κ.Δ.Π. 189/2020, όπως δημοσιεύθηκε στην Επίσημη Εφημερίδα της Δημοκρατίας (Αρ. 5262, 2020-05-02).
+
+Κ.Δ.Π. 189/2020 as published in the Official Gazette of the Republic on 2020-05-02 (No. 5262, Supplement III, Part I). In force: 2020-04-13 (the day the text itself names: "Η παρούσα Απόφαση τίθεται σε ισχύ από τη 13η Απριλίου 2020.").
+
+Source: https://www.mof.gov.cy/mof/gpo/gpo.nsf/All/730841843E27F062C225855C006D1B30/$file/5262%202%205%202020%20PARARTIMA%203o%20MEROS%20I.pdf (copy of the Gazette pages on mof.gov.cy (official site), Internet Archive capture 20201027203551): a copy of the Gazette pages; the text is that PDF's own text layer, not corrected. Marginal citations of earlier laws and EU acts are left out.
+
+| File | Provision |
+| --- | --- |
+| [preamble.md](preamble.md) | Τίτλος και προοίμιο |
+| [art-001.md](art-001.md) | Άρθρο 1 |
+| [art-002.md](art-002.md) | Άρθρο 2 |
+| [art-003.md](art-003.md) | Άρθρο 3 |
+| [art-004.md](art-004.md) | Άρθρο 4 |
+| [art-005.md](art-005.md) | Άρθρο 5 |
+| [art-006.md](art-006.md) | Άρθρο 6 |
+| [signatures.md](signatures.md) | Υπογραφές |
+| [schedule-1.md](schedule-1.md) | Παράρτημα / Πίνακας |
