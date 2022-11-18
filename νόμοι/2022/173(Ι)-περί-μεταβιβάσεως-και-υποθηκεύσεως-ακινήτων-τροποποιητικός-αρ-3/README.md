@@ -1,0 +1,13 @@
+# Ο περί Μεταβιβάσεως και Υποθηκεύσεως Ακινήτων (Τροποποιητικός) (Αρ. 3) Νόμος του 2022
+
+Ν. 173(Ι)/2022, όπως δημοσιεύθηκε στην Επίσημη Εφημερίδα της Δημοκρατίας (Αρ. 4922, 2022-11-18).
+
+Ν. 173(Ι)/2022 as published in the Official Gazette of the Republic on 2022-11-18 (No. 4922, Supplement I, Part I). In force: 2022-11-18 (the day of its publication in the Gazette; the text names no other day (a law takes effect on its publication in the Official Gazette unless it provides otherwise (Interpretation Law, Cap. 1, s. 7))).
+
+Source: https://www.mof.gov.cy/mof/gpo/gazette.nsf/C4B6EB452709A0D2C22588FE003EB9BA/$file/4922%2018%2011%202022%20PARARTHMA%201o%20MEROS%20I.pdf (archived copy (Internet Archive capture 20230505102040, https://web.archive.org/web/20230505102040id_/https://www.mof.gov.cy/mof/gpo/gazette.nsf/C4B6EB452709A0D2C22588FE003EB9BA/$file/4922%2018%2011%202022%20PARARTHMA%201o%20MEROS%20I.pdf)): the Government Printing Office's Gazette PDF; the text is that PDF's own text layer, not corrected. Marginal citations of earlier laws and EU acts are left out.
+
+| File | Provision |
+| --- | --- |
+| [preamble.md](preamble.md) | Τίτλος και προοίμιο |
+| [art-001.md](art-001.md) | Άρθρο 1 |
+| [art-002.md](art-002.md) | Άρθρο 2 |
