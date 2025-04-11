@@ -1,0 +1,17 @@
+# Ο περί Εθνικής Φρουράς (Τροποποιητικός) Νόμος του 2025
+
+Ν. 39(Ι)/2025, όπως δημοσιεύθηκε στην Επίσημη Εφημερίδα της Δημοκρατίας (Αρ. 5033, 2025-04-11).
+
+Ν. 39(Ι)/2025 as published in the Official Gazette of the Republic on 2025-04-11 (No. 5033, Supplement I, Part I). In force: 2025-04-11 (the day of its publication in the Gazette; the text names no other day (a law takes effect on its publication in the Official Gazette unless it provides otherwise (Interpretation Law, Cap. 1, s. 7))).
+
+Source: https://www.mof.gov.cy/mof/gpo/gazette.nsf/74412BD57C281B13C2258C69003D1060/$file/5033%2011%204%202025%20PARART%CE%97MA%201o%20MEROS%20I.pdf (archived copy (Internet Archive capture 20250417041056, https://web.archive.org/web/20250417041056id_/https://www.mof.gov.cy/mof/gpo/gazette.nsf/74412BD57C281B13C2258C69003D1060/$file/5033%2011%204%202025%20PARART%CE%97MA%201o%20MEROS%20I.pdf)): the Government Printing Office's Gazette PDF; the text is that PDF's own text layer, not corrected. Marginal citations of earlier laws and EU acts are left out.
+
+| File | Provision |
+| --- | --- |
+| [preamble.md](preamble.md) | Τίτλος και προοίμιο |
+| [art-001.md](art-001.md) | Άρθρο 1 |
+| [art-002.md](art-002.md) | Άρθρο 2 |
+| [art-003.md](art-003.md) | Άρθρο 3 |
+| [art-004.md](art-004.md) | Άρθρο 4 |
+| [art-005.md](art-005.md) | Άρθρο 5 |
+| [art-006.md](art-006.md) | Άρθρο 6 |
