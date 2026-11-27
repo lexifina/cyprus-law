@@ -23,3 +23,10 @@ line; spacing, quotes, dashes and Latin look-alike letters inside Greek words we
 CyLaw's editorial notes and footnotes were left out; and the versions were arranged as git commits credited to
 the laws CyLaw lists for each provision. The wording of the law was not changed. Neither CyLaw, KINOP nor the
 Cyprus Bar Association endorses this repository.
+
+The laws and regulatory administrative acts under νόμοι/<έτος>/ and κανονισμοί/<έτος>/ that name
+FAOLEX as their source are official texts of the Republic of Cyprus as published in the Official
+Gazette, taken from the copies of the Gazette pages held by FAOLEX (Food and Agriculture Organization
+of the United Nations, https://faolex.fao.org). FAO permits non-commercial reuse with
+acknowledgement of FAO as the source (https://www.fao.org/contact-us/terms/en/); each commit and folder
+README names its FAOLEX record.

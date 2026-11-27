@@ -1,0 +1,24 @@
+{
+  "corpus": "cy/national/acts",
+  "name": "Cyprus law: the Constitution and Cap. laws as consolidated by CyLaw, and laws and regulatory administrative acts as published in the Official Gazette",
+  "label": "Cyprus",
+  "language": "el",
+  "dates": {
+    "commit": "in-force",
+    "other_trailers": [
+      "In-force-basis",
+      "Source",
+      "Kind",
+      "Published"
+    ],
+    "time": "12:00 Asia/Nicosia"
+  },
+  "in_force_trailer": "In-force",
+  "has_future_branch": true,
+  "author": "the law that made the version: \"Ν. 130(I)/2025\", \"Κ.Δ.Π. 61/2001\"",
+  "sources": [
+    "https://www.cylaw.org",
+    "https://www.mof.gov.cy/mof/gpo/gazette.nsf",
+    "https://faolex.fao.org"
+  ]
+}

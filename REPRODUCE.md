@@ -28,17 +28,17 @@ Every word of law in this repository comes from these sources. Lexifina reads th
 
 | Act | Title | Versions | Span |
 | --- | --- | ---: | --- |
-| `prostasia-dedomenon` | Ο περί της Προστασίας των Φυσικών Προσώπων Έναντι της Επεξεργασίας των Δεδομένων Προσωπικού Χαρακτήρα και της Ελεύθερης Κυκλοφορίας των Δεδομένων αυτών Νόμος του 2018 | 2 | 2018-07-31 to 2022-03-11 |
-| `syntagma` | Το Σύνταγμα της Κυπριακής Δημοκρατίας | 15 | 2013-07-17 to 2027-07-01 |
-| `poinikos-kodikas` | Ο περί Ποινικού Κώδικα Νόμος (ΚΕΦ.154) | 15 | 2017-04-07 to 2025-12-12 |
-| `poiniki-dikonomia` | Ο περί Ποινικής Δικονομίας Νόμος (ΚΕΦ.155) | 10 | 2014-02-21 to 2025-12-19 |
-| `astika-adikimata` | Ο περί Αστικών Αδικημάτων Νόμος (ΚΕΦ.148) | 1 | 2012-05-31 to 2012-05-31 |
-| `etaireies` | Ο περί Εταιρειών Νόμος (ΚΕΦ.113) | 1 | 2026-02-06 to 2026-02-06 |
-| `politiki-dikonomia` | Ο περί Πολιτικής Δικονομίας Νόμος (ΚΕΦ.6) | 8 | 2014-05-23 to 2025-07-22 |
-| `dikastiria-14-1960` | Ο περί Δικαστηρίων Νόμος του 1960 | 8 | 2022-06-02 to 2026-05-12 |
-| `archeio-plithysmou` | Ο περί Αρχείου Πληθυσμού Νόμος του 2002 | 16 | 2013-12-27 to 2025-12-12 |
-| `xenodocheia` | Ο περί της Ρύθμισης της Ίδρυσης και Λειτουργίας Ξενοδοχείων και Τουριστικών Καταλυμάτων Νόμος του 2019 | 9 | 2019-03-15 to 2025-10-24 |
-| `dimoi` | Ο περί Δήμων Νόμος του 2022 | 1 | 2025-10-17 to 2025-10-17 |
+| `νόμοι/2018/125(Ι)-περί-της-προστασίας-των-φυσικών-προσώπων-έναντι-της-επεξεργασίας` | Ο περί της Προστασίας των Φυσικών Προσώπων Έναντι της Επεξεργασίας των Δεδομένων Προσωπικού Χαρακτήρα και της Ελεύθερης Κυκλοφορίας των Δεδομένων αυτών Νόμος του 2018 | 2 | 2018-07-31 to 2022-03-11 |
+| `Σύνταγμα` | Το Σύνταγμα της Κυπριακής Δημοκρατίας | 15 | 2013-07-17 to 2027-07-01 |
+| `κεφάλαια/154-ποινικός-κώδικας` | Ο περί Ποινικού Κώδικα Νόμος (ΚΕΦ.154) | 15 | 2017-04-07 to 2025-12-12 |
+| `κεφάλαια/155-ποινική-δικονομία` | Ο περί Ποινικής Δικονομίας Νόμος (ΚΕΦ.155) | 10 | 2014-02-21 to 2025-12-19 |
+| `κεφάλαια/148-αστικά-αδικήματα` | Ο περί Αστικών Αδικημάτων Νόμος (ΚΕΦ.148) | 1 | 2012-05-31 to 2012-05-31 |
+| `κεφάλαια/113-εταιρείες` | Ο περί Εταιρειών Νόμος (ΚΕΦ.113) | 1 | 2026-02-06 to 2026-02-06 |
+| `κεφάλαια/006-πολιτική-δικονομία` | Ο περί Πολιτικής Δικονομίας Νόμος (ΚΕΦ.6) | 8 | 2014-05-23 to 2025-07-22 |
+| `νόμοι/1960/014-περί-δικαστηρίων` | Ο περί Δικαστηρίων Νόμος του 1960 | 8 | 2022-06-02 to 2026-05-12 |
+| `νόμοι/2002/141(Ι)-περί-αρχείου-πληθυσμού` | Ο περί Αρχείου Πληθυσμού Νόμος του 2002 | 16 | 2013-12-27 to 2025-12-12 |
+| `νόμοι/2019/034(Ι)-περί-ξενοδοχείων-και-τουριστικών-καταλυμάτων` | Ο περί της Ρύθμισης της Ίδρυσης και Λειτουργίας Ξενοδοχείων και Τουριστικών Καταλυμάτων Νόμος του 2019 | 9 | 2019-03-15 to 2025-10-24 |
+| `νόμοι/2022/052(Ι)-περί-δήμων` | Ο περί Δήμων Νόμος του 2022 | 1 | 2025-10-17 to 2025-10-17 |
 
 The build made 90 commits:
 
@@ -166,3 +166,7 @@ Model use at data-build time:
 - none: Lexifina's code is deterministic code; no model wrote or read legal text.
 - none: Lexifina's code is deterministic code; no model wrote or read legal text.
 - none: Lexifina's code is deterministic code; no model wrote or read legal text.
+
+## Greek layout and Gazette texts (2026-11-27)
+
+One pure-rename commit moved the act folders into the Greek layout (Σύνταγμα/, κεφάλαια/, νόμοι/<έτος>/); `git log --follow` reads a file's history from before the move. Laws and Κ.Δ.Π. as published in the Official Gazette are then appended by the runner in `scripts/cyprus-law/runner/` (cy_fetch.py: FAOLEX records for Cyprus listed in FAOLEX's public sitemaps and their PDFs, one request at a time; cy_parse.py: the PDF text layer split into sections, marginal notes as headings; cy_build.py: one commit per text on its in-force day, rules in STRUCTURE.md). Each commit records the PDF's URL and sha256. No OCR is run: scans whose text layer is not real Greek, and CyLaw consolidations that FAOLEX also carries, are left out. The Government Printing Office archive (www.mof.gov.cy) and the Supreme Court site refused connections from our address on 2026-11-27; CyLaw is not read, as its terms require the Cyprus Bar Association's written consent for automated download.

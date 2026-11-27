@@ -37,9 +37,45 @@ def branches() -> tuple[str, str | None]:
     return 'main', None
 
 
+_RENAMES = None
+
+
+def renames(repo=None) -> dict[str, str]:
+    """{new folder: old folder} of the pure-rename commits (data/renames.json on main), so a path reads its history
+    from before the move."""
+    global _RENAMES
+    if _RENAMES is None:
+        import json
+        raw = git('show', 'main:data/renames.json') if repo is None else _g(repo, 'show', 'main:data/renames.json')
+        try:
+            _RENAMES = {new: old for old, new in json.loads(raw).items()}
+        except ValueError:
+            _RENAMES = {}
+    return _RENAMES
+
+
+def old_path(path: str, repo=None) -> str | None:
+    for new, old in renames(repo).items():
+        if path == new or path.startswith(new + '/'):
+            return old + path[len(new):]
+    return None
+
+
+def at(commit: str, path: str, repo=None) -> str:
+    """`path` as it was named in `commit` (its folder's name before a pure-rename commit, if it was moved)."""
+    old = old_path(path.rstrip('/'), repo)
+    if not old:
+        return path
+    probe = ('ls-tree', '--name-only', commit, '--', path.rstrip('/'))
+    out = git(*probe) if repo is None else _g(repo, *probe)
+    return path if out.strip() else old + ('/' if path.endswith('/') else '')
+
+
 def history(branch: str, path: str, repo=None) -> list[tuple[str, str, str]]:
-    """(commit, in-force day, author) for every commit touching path, newest first."""
-    args = ('log', '--no-merges', '--format=%H%x09%(trailers:key=In-force,valueonly,separator=)%x09%an', branch, '--', path)
+    """(commit, in-force day, author) for every commit touching path (or its name before a move), newest first."""
+    old = old_path(path.rstrip('/'), repo)
+    args = ('log', '--no-merges', '--format=%H%x09%(trailers:key=In-force,valueonly,separator=)%x09%an', branch, '--',
+            path, *([old] if old else []))
     out = git(*args) if repo is None else _g(repo, *args)
     rows = []
     for line in out.splitlines():
@@ -157,7 +193,8 @@ class Reader:
         return self._rows[p]
 
     def _base(self, commit: str, path: str) -> dict[str, str]:
-        files = _ls(self.repo, commit, path)
+        was = at(commit, path, self.repo)
+        files = {path + p[len(was):]: o for p, o in _ls(self.repo, commit, was).items()}
         if path.endswith('.md'):
             return files
         return {f: o for f, o in files.items() if f.endswith('.md') and not f.endswith('/README.md')}
@@ -219,6 +256,19 @@ def resolve(commit: str, act: str, unit: str, files: list[str] | None = None) ->
     return None
 
 
+def acts_on_main() -> list[str]:
+    """Act folders on main: top-level folders, κεφάλαια/<Κεφ.>, νόμοι/<έτος>/<αριθμός>, κανονισμοί/<έτος>/<αριθμός>."""
+    out = set()
+    for p in git('-c', 'core.quotePath=false', 'ls-tree', '-r', '--name-only', 'main').split('\n'):
+        s = p.split('/')
+        if len(s) < 2 or s[0] in ('data', 'tools', 'visualisations', 'vulnerabilities'):
+            continue
+        depth = {'κεφάλαια': 2, 'νόμοι': 3, 'κανονισμοί': 3}.get(s[0], 1)
+        if len(s) > depth:
+            out.add('/'.join(s[:depth]))
+    return sorted(out)
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     args = sys.argv[1:]
@@ -236,8 +286,7 @@ def main():
     if any(rd.fixes for rd in readers.values()):
         return corrected(day, args, show_law, readers[main_ref], readers.get(future))
     if len(args) == 1:
-        acts = sorted({p.split('/')[0] for p in git('ls-tree', '-r', '--name-only', 'main').split('\n')
-                       if '/' in p and p.split('/')[0] not in ('data', 'tools')})
+        acts = acts_on_main()
         for act in acts:
             hit = commit_on(day, act)
             print(f'{act}\t' + (f'{hit[1]}\t{hit[0][:10]}\t{hit[2]}' if hit else 'not in force yet'))
@@ -247,6 +296,7 @@ def main():
     if not hit:
         sys.exit(f'{act} is not in the record on {day}: it took effect later, or the name is wrong (see `python tools/on.py {day}`).')
     commit = hit[0]
+    act = at(commit, act.rstrip('/'))
     if len(args) > 2:
         path = resolve(commit, act, args[2])
         if not path:
@@ -274,8 +324,7 @@ def corrected(day: str, args: list[str], show_law: bool, rd_main: Reader, rd_fut
         return f'\tcorrected by {used[-1]["commit"][:10]}' if used else ''
 
     if len(args) == 1:
-        acts = sorted({p.split('/')[0] for p in git('ls-tree', '-r', '--name-only', 'main').split('\n')
-                       if '/' in p and p.split('/')[0] not in ('data', 'tools')})
+        acts = acts_on_main()
         for act in acts:
             files, hit, used = reader(act).files(act, day)
             if files is None:

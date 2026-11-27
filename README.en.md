@@ -11,9 +11,9 @@ The law of Cyprus as a git history: one file per article or section, one commit 
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Cyprus's national law, which global-law reads at `cyprus/national/acts/`.
 
-**What is in it now:** 11 acts from CyLaw, with 86 versions: the Constitution (`syntagma/`, 15 versions); the Criminal Code, Cap. 154 (`poinikos-kodikas/`, 15); the Criminal Procedure Law, Cap. 155 (`poiniki-dikonomia/`, 10); the Civil Procedure Law, Cap. 6 (`politiki-dikonomia/`, 8); the Civil Wrongs Law, Cap. 148 (`astika-adikimata/`, 1); the Companies Law, Cap. 113 (`etaireies/`, 1); the Courts of Justice Law 14/1960 (`dikastiria-14-1960/`, 8); the Civil Registry Law 141(I)/2002 (`archeio-plithysmou/`, 16); the Hotels and Tourist Accommodation Law 34(I)/2019 (`xenodocheia/`, 9); the Municipalities Law 52(I)/2022 (`dimoi/`, 1); and the data protection law 125(I)/2018 (`prostasia-dedomenon/`, 2). Each act's folder has a README listing its versions.
+**What is in it now:** 11 acts from CyLaw, with 86 versions (the Constitution in `Σύνταγμα/`; the Cap. laws in `κεφάλαια/`: Criminal Code, Cap. 154; Criminal Procedure, Cap. 155; Civil Procedure, Cap. 6; Civil Wrongs, Cap. 148; Companies, Cap. 113; and five numbered laws in `νόμοι/<έτος>/`), plus 38 laws and 46 regulatory administrative acts (Κ.Δ.Π.) as published in the Official Gazette (1998 to 2026), each as enacted or made. [`STRUCTURE.md`](STRUCTURE.md) gives the layout and dating rules.
 
-Each article or section is one file in its act's folder, `art-<number>.md` (`syntagma/art-146.md` is Article 146 of the Constitution, recourse against administrative acts); the Constitution's annexes are `annex-<nn>.md`.
+Each article or section is one file in its act's folder, `art-<number>.md` (`Σύνταγμα/art-146.md` is Article 146 of the Constitution, recourse against administrative acts); the Constitution's annexes are `annex-<nn>.md`.
 
 The text is in Greek, as CyLaw publishes it. An English translation is not part of this record.
 
@@ -21,10 +21,10 @@ The text is in Greek, as CyLaw publishes it. An English translation is not part 
 
 | Question | Command |
 | --- | --- |
-| Every change to Article 146 of the Constitution | `git log -p --word-diff -- syntagma/art-146.md` |
-| Which law wrote each line of Article 146? | `git blame syntagma/art-146.md` |
-| Every version of Article 146, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- syntagma/art-146.md` |
-| Article 146 as in force on 1 January 2016 | `python tools/on.py 2016-01-01 syntagma art-146` |
+| Every change to Article 146 of the Constitution | `git log --follow -p --word-diff -- Σύνταγμα/art-146.md` |
+| Which law wrote each line of Article 146? | `git blame Σύνταγμα/art-146.md` |
+| Every version of Article 146, with the day each took effect | `git log --follow --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- Σύνταγμα/art-146.md` |
+| Article 146 as in force on 1 January 2016 | `python tools/on.py 2016-01-01 Σύνταγμα art-146` |
 
 **Outside git**, we also host this record publicly, for free:
 
@@ -76,6 +76,7 @@ Each change is credited to the law that made it (`Ν. 130(I)/2025`), with an e-m
 | --- | --- | --- | --- |
 | [CyLaw](https://www.cylaw.org) (Cyprus Bar Association, run by KINOP) | Consolidated legislation, listing under each section the laws that made or amended it | yes, rebuilt section by section from those lists and from archived copies of earlier consolidated pages | Read only from [Internet Archive](https://web.archive.org) copies, each pinned by capture time in `tools/sources.json` |
 | [Official Gazette](https://www.mof.gov.cy/gpo) (Επίσημη Εφημερίδα της Δημοκρατίας), Government Printing Office | Gazette issues | as published | The day each law was published; read from the issue itself for 15 laws |
+| [FAOLEX](https://faolex.fao.org) (FAO) | Laws and Κ.Δ.Π. as published in the Official Gazette (secondary copies of the Gazette pages) | as published | The text layer of each PDF, its Gazette issue and day |
 
 ## Licence
 
