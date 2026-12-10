@@ -209,3 +209,5 @@
 | Άρθρο 197 | [art-197.md](art-197.md) | 0 |  |
 | Άρθρο 198 | [art-198.md](art-198.md) | 0 |  |
 | Άρθρο 199 | [art-199.md](art-199.md) | 0 |  |
+
+Status and official notes (CyLaw amendment history per Article, the notes on amending Laws, provisions not yet in force or suspended since 1964): [notes.json](notes.json).
