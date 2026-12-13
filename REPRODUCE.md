@@ -21,6 +21,7 @@ This file is written by the build on 2026-10-29, the day the source data was ret
 | Επίσημη Εφημερίδα της Δημοκρατίας, Τμήμα Κυβερνητικού Τυπογραφείου (gazette.nsf) | <https://www.mof.gov.cy/mof/gpo/gazette.nsf> | 2026-10-29 | Official Gazette of the Republic of Cyprus; official texts. |
 |  | <https://www.cylaw.org> | 2026-10-29 | CyLaw terms of use (cylaw.org/terms.html): legislation on the site may be copied, printed and used free of charge provided CyLaw is identified as the source Internet Archive terms of use). |
 |  | <https://www.cylaw.org> | 2026-10-29 | CyLaw terms of use (cylaw.org/terms.html): legislation on the site may be copied, printed and used free of charge provided CyLaw is identified as the source Internet Archive terms of use). |
+| Hugging Face dataset endomorphosis/ipfs_cyprus_laws (third party; Government Printing Office Gazette PDFs, retrieved 2026-09-04/05) | <https://huggingface.co/datasets/endomorphosis/ipfs_cyprus_laws> | 2026-12-13 | Secondary copy of the Gazette PDFs' text layer; laws and Κ.Δ.Π. parsed by cy_parse.py as for the Printing Office's own PDFs, dated by the Gazette page heading and the commencement clause (`Source-status:` and `Text-sha256:` trailers). |
 
 Every word of law in this repository comes from these sources. Lexifina reads them and records each act's dated versions, and the laws that made each change, in one corpus file. This repository is built from that file.
 
