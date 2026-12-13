@@ -11,7 +11,7 @@ The law of Cyprus as a git history: one file per article or section, one commit 
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Cyprus's national law, which global-law reads at `cyprus/national/acts/`.
 
-**What is in it now:** 11 acts from CyLaw, with 86 versions (the Constitution in `Σύνταγμα/`; the Cap. laws in `κεφάλαια/`: Criminal Code, Cap. 154; Criminal Procedure, Cap. 155; Civil Procedure, Cap. 6; Civil Wrongs, Cap. 148; Companies, Cap. 113; and five numbered laws in `νόμοι/<έτος>/`), plus 38 laws and 46 regulatory administrative acts (Κ.Δ.Π.) as published in the Official Gazette (1998 to 2026), each as enacted or made. [`STRUCTURE.md`](STRUCTURE.md) gives the layout and dating rules.
+**What is in it now:** 11 acts from CyLaw, with 86 versions (the Constitution in `Σύνταγμα/`; the Cap. laws in `κεφάλαια/`: Criminal Code, Cap. 154; Criminal Procedure, Cap. 155; Civil Procedure, Cap. 6; Civil Wrongs, Cap. 148; Companies, Cap. 113; and five numbered laws in `νόμοι/<έτος>/`), plus 609 laws and 532 regulatory administrative acts (Κ.Δ.Π.) as published in the Official Gazette (1998 to 2026), each as enacted or made. [`STRUCTURE.md`](STRUCTURE.md) gives the layout and dating rules.
 
 Each article or section is one file in its act's folder, `art-<number>.md` (`Σύνταγμα/art-146.md` is Article 146 of the Constitution, recourse against administrative acts); the Constitution's annexes are `annex-<nn>.md`.
 
